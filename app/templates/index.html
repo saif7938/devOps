@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Manager</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 34rem; margin: 3rem auto; padding: 0 1rem; }
+    form.add { display: flex; gap: .5rem; }
+    form.add input { flex: 1; padding: .5rem; }
+    button { padding: .4rem .9rem; cursor: pointer; }
+    li { display: flex; justify-content: space-between; align-items: center; padding: .5rem 0; border-bottom: 1px solid #ddd; }
+    ul { list-style: none; padding: 0; }
+    .error { color: #b00020; }
+  </style>
+</head>
+<body>
+  <h1>Task Manager</h1>
+  <form class="add" action="{{ url_for('add_task') }}" method="post">
+    <input id="title" name="title" maxlength="200" placeholder="New task">
+    <button id="add-button" type="submit">Add</button>
+  </form>
+  {% if error %}<p id="error" class="error">{{ error }}</p>{% endif %}
+  <ul id="task-list">
+    {% for task_id, title in tasks %}
+    <li>
+      <span class="task-title">{{ title }}</span>
+      <form action="{{ url_for('delete_task', task_id=task_id) }}" method="post">
+        <button class="delete-button" type="submit">Delete</button>
+      </form>
+    </li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
